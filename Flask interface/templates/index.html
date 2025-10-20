@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Fake News Detection</h1>
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label for="text">Enter the News Content:</label>
+                <input type="text" id="text" name="input_text" placeholder="Paste news content here..." required>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Classify News">
+            </div>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                The news is: <strong>{{ prediction }}</strong>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        &copy; 2024 Fake News Detection. All rights reserved.
+    </div>
+</body>
+</html>
